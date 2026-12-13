@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ARAM大混戰" />
+  <title>隨機單中：大混戰 (ARAM: Mayhem) 16.24 極速查表</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      background-color: #070b14;
+      color: #e2e8f0;
+    }
+    /* Custom thin scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0b1120; }
+    ::-webkit-scrollbar-thumb { background: #263449; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3b4f6e; }
+
+    .tier-Splus { background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff; }
+    .tier-S { background: linear-gradient(135deg, #eab308, #d97706); color: #0f172a; }
+    .tier-A { background: rgba(56, 189, 248, 0.18); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); }
+    .tier-B { background: rgba(148, 163, 184, 0.15); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.3); }
+    .tier-C { background: rgba(100, 116, 139, 0.12); color: #94a3b8; border: 1px solid rgba(100, 116, 139, 0.25); }
+
+    .aug-prismatic {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.18), rgba(236, 72, 153, 0.14), rgba(56, 189, 248, 0.14));
+      border: 1px solid rgba(192, 132, 252, 0.45);
+    }
+    .aug-prismatic:hover { border-color: rgba(232, 121, 249, 0.85); }
+    .aug-gold {
+      background: linear-gradient(135deg, rgba(234, 179, 8, 0.16), rgba(202, 138, 4, 0.08));
+      border: 1px solid rgba(234, 179, 8, 0.42);
+    }
+    .aug-gold:hover { border-color: rgba(250, 204, 21, 0.85); }
+    .aug-silver {
+      background: linear-gradient(135deg, rgba(148, 163, 184, 0.14), rgba(100, 116, 139, 0.08));
+      border: 1px solid rgba(148, 163, 184, 0.38);
+    }
+    .aug-silver:hover { border-color: rgba(203, 213, 225, 0.8); }
+
+    .hex-border {
+      border: 1px solid rgba(200, 170, 110, 0.28);
+    }
+    .hex-glow {
+      box-shadow: 0 0 0 1px rgba(200, 170, 110, 0.35), 0 8px 28px rgba(0, 0, 0, 0.45);
+    }
+    .champ-active {
+      background: linear-gradient(90deg, rgba(200, 170, 110, 0.18), rgba(15, 23, 42, 0.6));
+      border-left: 3px solid #c8aa6e;
+    }
+  </style>
+</head>
+<body class="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- TOP COMMAND BAR -->
+  <header class="shrink-0 bg-[#0b1220]/95 backdrop-blur border-b border-slate-800/90 px-3 py-2 z-30">
+    <div class="max-w-[1600px] mx-auto flex flex-wrap items-center gap-2">
+      <!-- Brand -->
+      <div class="flex items-center gap-2 mr-1">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400 via-amber-600 to-yellow-800 flex items-center justify-center font-black text-slate-950 text-sm shadow">
+          M
+        </div>
+        <div class="leading-tight">
+          <div class="flex items-center gap-1.5">
+            <span class="font-extrabold text-sm tracking-tight text-amber-100">隨機單中：大混戰</span>
+            <span id="patchBadge" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">Patch 16.24</span>
+          </div>
+          <div id="headerSubtitle" class="text-[11px] text-slate-400 hidden sm:block">173 英雄極速查表・無符文／必帶閃現</div>
+        </div>
+      </div>
+
+      <!-- Instant Search -->
+      <div class="relative flex-1 min-w-[200px] max-w-md">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+        </svg>
+        <input id="searchInput" type="text" autocomplete="off"
+          placeholder="搜尋英雄（繁中 / 俗稱如畫師、石頭人 / 英文）..."
+          class="w-full bg-slate-900/90 border border-slate-700/90 focus:border-amber-400 focus:ring-1 focus:ring-amber-400/50 rounded-lg pl-9 pr-14 py-1.5 text-sm text-slate-100 placeholder-slate-500 outline-none transition" />
+        <div class="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
+          <button id="clearSearchBtn" type="button" class="hidden text-xs text-slate-400 hover:text-white px-1">✕</button>
+          <kbd class="hidden sm:inline-block text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">/</kbd>
+        </div>
+      </div>
+
+      <!-- Role Filter Pills -->
+      <div id="roleFilters" class="flex items-center gap-1 overflow-x-auto py-0.5">
+        <button data-role="全部" class="role-btn px-2.5 py-1 rounded-md text-xs font-semibold transition">全部</button>
+        <button data-role="法師" class="role-btn px-2.5 py-1 rounded-md text-xs font-semibold transition">法師</button>
+        <button data-role="射手" class="role-btn px-2.5 py-1 rounded-md text-xs font-semibold transition">射手</button>
+        <button data-role="鬥士" class="role-btn px-2.5 py-1 rounded-md text-xs font-semibold transition">鬥士</button>
+        <button data-role="坦克" class="role-btn px-2.5 py-1 rounded-md text-xs font-semibold transition">坦克</button>
+        <button data-role="刺客" class="role-btn px-2.5 py-1 rounded-md text-xs font-semibold transition">刺客</button>
+        <button data-role="輔助" class="role-btn px-2.5 py-1 rounded-md text-xs font-semibold transition">輔助</button>
+      </div>
+
+      <!-- Tier + Favorites + Deep + Comparator -->
+      <div class="flex items-center gap-1.5 ml-auto">
+        <select id="tierSelect" aria-label="梯隊篩選"
+          class="bg-slate-900 border border-slate-700 text-xs text-slate-200 rounded-md px-2 py-1.5 outline-none focus:border-amber-400">
+          <option value="ALL">全部梯隊</option>
+          <option value="S+">S+ 梯隊</option>
+          <option value="S">S 梯隊</option>
+          <option value="A">A 梯隊</option>
+          <option value="B">B 梯隊</option>
+          <option value="C">C 梯隊</option>
+        </select>
+        <button id="deepOnlyBtn" type="button" title="只顯示深度攻略英雄"
+          class="px-2.5 py-1.5 rounded-md text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 hover:border-cyan-400/60 transition">
+          深度
+        </button>
+        <button id="favOnlyBtn" type="button" title="只顯示最愛英雄"
+          class="px-2.5 py-1.5 rounded-md text-xs font-semibold border border-slate-700 bg-slate-900 text-slate-300 hover:border-amber-400/60 transition">
+          ★ <span id="favCountBadge">0</span>
+        </button>
+        <button id="openCompareBtn" type="button"
+          class="px-3 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-purple-600 via-fuchsia-600 to-amber-500 text-white shadow hover:brightness-110 transition flex items-center gap-1.5 whitespace-nowrap">
+          <span>⚖️ 三選一比對</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE (Single-screen desktop layout) -->
+  <div class="flex-1 min-h-0 max-w-[1600px] w-full mx-auto flex flex-col lg:flex-row">
+
+    <!-- LEFT ROSTER RAIL -->
+    <aside class="w-full lg:w-[270px] xl:w-[290px] shrink-0 bg-[#0a101d] border-b lg:border-b-0 lg:border-r border-slate-800/90 flex flex-col max-h-[210px] lg:max-h-none">
+      <div class="px-3 py-2 border-b border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+        <span>英雄名單（<strong id="rosterCount" class="text-slate-200">173</strong>）</span>
+        <span class="hidden lg:inline">↑↓ 快速切換</span>
+      </div>
+      <div id="rosterList" class="flex-1 overflow-y-auto divide-y divide-slate-800/50">
+        <div class="p-4 text-center text-xs text-slate-400">正在載入版本資料…</div>
+      </div>
+    </aside>
+
+    <!-- RIGHT CHEAT-SHEET PANEL -->
+    <main class="flex-1 min-w-0 min-h-0 flex flex-col overflow-y-auto lg:overflow-hidden bg-[#070b14]">
+
+      <!-- Data Load Error Banner (hidden by default) -->
+      <div id="loadErrorBanner" class="hidden shrink-0 items-center justify-between gap-3 bg-rose-950/80 border-b border-rose-500/40 px-4 py-2.5 text-xs text-rose-100">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="shrink-0 font-bold text-rose-300">⚠️ 資料載入失敗：</span>
+          <span id="loadErrorMsg" class="truncate sm:whitespace-normal"></span>
+        </div>
+        <button id="retryLoadBtn" type="button" class="shrink-0 px-2.5 py-1 rounded-md font-bold bg-rose-500/25 hover:bg-rose-500/40 text-rose-100 border border-rose-400/50 transition">
+          重新載入
+        </button>
+      </div>
+
+      <!-- Champion Header + Build Tabs -->
+      <section class="shrink-0 bg-gradient-to-r from-[#0e172a] via-[#101b30] to-[#0c1424] border-b border-slate-800/90 px-4 py-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="relative shrink-0">
+              <img id="champAvatar" src="" alt="" onerror="this.style.display='none';document.getElementById('champAvatarFallback').style.display='flex'" onload="this.style.display='block';document.getElementById('champAvatarFallback').style.display='none'" class="w-14 h-14 rounded-xl object-cover border-2 border-amber-500/60 bg-slate-800 shadow-lg" />
+              <div id="champAvatarFallback" style="display:none" class="w-14 h-14 rounded-xl border-2 border-amber-500/60 bg-gradient-to-br from-slate-800 to-slate-900 shadow-lg items-center justify-center text-base font-black text-amber-300">赫威</div>
+              <span id="champTierBadge" class="absolute -bottom-1.5 -right-1.5 text-[10px] font-black px-1.5 py-0.5 rounded shadow">S+</span>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center flex-wrap gap-2">
+                <h1 id="champNameZh" class="text-xl font-black text-white tracking-tight truncate">赫威</h1>
+                <span id="champNameEn" class="text-xs font-medium text-slate-400">Hwei</span>
+                <span id="champRankBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-amber-300 border border-slate-700">OP.GG #24</span>
+                <span id="champDepthBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full">深度攻略</span>
+                <button id="toggleFavChampBtn" type="button" class="text-lg leading-none transition hover:scale-110" title="加入／移除最愛">☆</button>
+              </div>
+              <div class="flex items-center flex-wrap gap-x-3 gap-y-1 mt-1 text-xs text-slate-400">
+                <span id="champTitleZh" class="text-slate-300">奇想繪師</span>
+                <span id="champRoles" class="text-slate-400">法師・輔助</span>
+                <a id="opggLink" href="#" target="_blank" rel="noopener noreferrer"
+                  class="text-cyan-400 hover:text-cyan-300 underline decoration-cyan-500/40 underline-offset-2 font-medium">
+                  OP.GG 16.24 頁面 ↗
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Build Switcher + Quick Skill/Summoner Strip -->
+          <div class="flex flex-col items-start sm:items-end gap-2">
+            <div id="buildTabs" class="flex flex-wrap items-center gap-1.5"></div>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="px-2 py-0.5 rounded bg-slate-900/90 border border-slate-700/80 text-slate-300">
+                <span class="text-slate-500 mr-1">技能</span><strong id="skillMaxText" class="text-amber-300 font-bold">R > Q > E > W</strong>
+              </span>
+              <span class="px-2 py-0.5 rounded bg-slate-900/90 border border-slate-700/80 text-slate-300">
+                <span class="text-slate-500 mr-1">起手3等</span><span id="skillLv3Text" class="text-slate-200">Q → W → E</span>
+              </span>
+              <span class="px-2 py-0.5 rounded bg-slate-900/90 border border-slate-700/80 text-slate-300">
+                <span class="text-slate-500 mr-1">召喚師</span><span id="summonersText" class="text-cyan-300 font-medium">閃現 + 光盾</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CORE 2-COLUMN SINGLE-SCREEN GRID -->
+      <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-3 p-3 lg:overflow-hidden">
+
+        <!-- LEFT COL (5/12): ITEMS + TIPS + PERSONAL NOTE -->
+        <div class="lg:col-span-5 flex flex-col gap-3 min-h-0 lg:overflow-y-auto pr-0.5">
+
+          <!-- Item Build Card -->
+          <div class="bg-[#0d1526] rounded-xl p-3.5 hex-border shadow-lg">
+            <div class="flex items-center justify-between mb-2.5">
+              <h2 class="text-xs font-extrabold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+                <span>⚔️ 建議出裝順序</span>
+              </h2>
+              <span id="itemVerBadge" class="text-[11px] text-slate-400">台服 16.24.1 官方裝備</span>
+            </div>
+
+            <!-- Starter + Boots Row -->
+            <div class="grid grid-cols-2 gap-2 mb-3">
+              <div class="bg-slate-900/75 rounded-lg p-2 border border-slate-800">
+                <div class="text-[10px] font-bold text-slate-400 mb-1.5">起手裝備</div>
+                <div id="starterItems" class="flex flex-wrap gap-1.5"></div>
+              </div>
+              <div class="bg-slate-900/75 rounded-lg p-2 border border-slate-800">
+                <div class="text-[10px] font-bold text-slate-400 mb-1.5">推薦鞋子</div>
+                <div id="bootsItem" class="flex items-center gap-2"></div>
+              </div>
+            </div>
+
+            <!-- Core 3 Items -->
+            <div class="bg-gradient-to-r from-amber-500/10 via-slate-900/80 to-slate-900/80 rounded-lg p-2.5 border border-amber-500/30 mb-3">
+              <div class="text-[10px] font-bold text-amber-300 mb-2 flex items-center justify-between">
+                <span>核心三件套（優先順序）</span>
+                <span class="text-slate-400 font-normal">1st → 2nd → 3rd</span>
+              </div>
+              <div id="coreItems" class="flex items-center justify-between gap-1.5"></div>
+            </div>
+
+            <!-- Situational 4-6 Items -->
+            <div>
+              <div class="text-[10px] font-bold text-slate-400 mb-1.5">後續可選／情境替換（第 4～6 件）</div>
+              <div id="situationalItems" class="grid grid-cols-2 gap-1.5"></div>
+            </div>
+          </div>
+
+          <!-- Combat Tips Card -->
+          <div class="bg-[#0d1526] rounded-xl p-3 border border-slate-800/90">
+            <h2 class="text-xs font-extrabold text-cyan-300 mb-1.5 flex items-center gap-1.5">
+              <span>💡 大混戰實戰小技巧</span>
+              <span class="text-[10px] font-normal text-slate-500">Lv.3 / 7 / 11 / 15 陣亡選增幅</span>
+            </h2>
+            <ul id="tipsList" class="space-y-1 text-xs text-slate-300 leading-relaxed list-disc pl-4"></ul>
+          </div>
+
+          <!-- Personal Note (LocalStorage) -->
+          <div class="bg-[#0d1526] rounded-xl p-3 border border-slate-800/90 flex-1 flex flex-col min-h-[96px]">
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="champNoteInput" class="text-xs font-bold text-slate-300">📝 個人英雄速記（自動儲存）</label>
+              <span id="noteSavedStatus" class="text-[10px] text-emerald-400 opacity-0 transition-opacity">已儲存至本機</span>
+            </div>
+            <textarea id="champNoteInput" rows="2"
+              placeholder="記下你的順手連招、特定增幅搭配心得或避雷提醒..."
+              class="w-full flex-1 bg-slate-950/70 border border-slate-800 focus:border-amber-400/70 rounded-lg p-2 text-xs text-slate-200 placeholder-slate-500 outline-none resize-none"></textarea>
+          </div>
+        </div>
+
+        <!-- RIGHT COL (7/12): AUGMENTS BY TIER + QUICK DETAIL INSPECTOR -->
+        <div class="lg:col-span-7 flex flex-col gap-2.5 min-h-0 lg:overflow-y-auto pr-0.5">
+          <div class="bg-[#0d1526] rounded-xl p-3.5 hex-border shadow-lg flex-1 flex flex-col justify-between gap-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-xs font-extrabold uppercase tracking-wider text-purple-300 flex items-center gap-1.5">
+                  <span>✨ 增幅裝置分級推薦（點擊查看效果）</span>
+                </h2>
+                <p class="text-[11px] text-slate-400 mt-0.5">首張標註 <span class="text-amber-300 font-bold">★ 必拿神級</span>，其餘為強力適配；回泉水三選一可直接開右上角比對器</p>
+              </div>
+              <button id="inlineCompareBtn" type="button"
+                class="px-2.5 py-1 rounded-md text-xs font-bold bg-purple-600/25 hover:bg-purple-600/40 text-purple-200 border border-purple-500/40 transition">
+                ⚖️ 幫我選這場三選一
+              </button>
+            </div>
+
+            <!-- 3 Tier Sections -->
+            <div class="space-y-2.5 flex-1">
+              <!-- Prismatic -->
+              <div class="rounded-lg bg-slate-950/50 border border-purple-500/25 p-2.5">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-xs font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-300 via-fuchsia-300 to-cyan-300">◆ 稜鏡級 (Prismatic)</span>
+                  <span class="text-[10px] text-purple-300/70">質變核心</span>
+                </div>
+                <div id="augPrismatic" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"></div>
+              </div>
+
+              <!-- Gold -->
+              <div class="rounded-lg bg-slate-950/50 border border-amber-500/25 p-2.5">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-xs font-extrabold text-amber-300">◆ 金級 (Gold)</span>
+                  <span class="text-[10px] text-amber-300/70">主力強化</span>
+                </div>
+                <div id="augGold" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"></div>
+              </div>
+
+              <!-- Silver -->
+              <div class="rounded-lg bg-slate-950/50 border border-slate-600/35 p-2.5">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-xs font-extrabold text-slate-200">◆ 銀級 (Silver)</span>
+                  <span class="text-[10px] text-slate-400">高效過渡</span>
+                </div>
+                <div id="augSilver" class="grid grid-cols-1 sm:grid-cols-3 gap-1.5"></div>
+              </div>
+            </div>
+
+            <!-- Selected Augment Inspector Bar -->
+            <div id="augInspector" class="rounded-lg bg-slate-900/90 border border-slate-700/80 px-3 py-2 text-xs flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span id="inspTier" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300">稜鏡</span>
+                  <strong id="inspName" class="text-white">靈光一閃</strong>
+                  <span id="inspEn" class="text-slate-400 text-[11px]">Eureka</span>
+                </div>
+                <p id="inspDesc" class="text-slate-300 mt-1 leading-relaxed"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- AUGMENT 3-PICK COMPARATOR MODAL -->
+  <div id="compareModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-3">
+    <div class="bg-[#0e1628] border border-slate-700 rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between bg-slate-900/80">
+        <div>
+          <h3 class="font-extrabold text-sm text-white flex items-center gap-2">
+            <span>⚖️ 增幅裝置三選一快速比對器</span>
+            <span id="cmpChampTag" class="text-xs font-semibold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300"></span>
+          </h3>
+          <p class="text-[11px] text-slate-400 mt-0.5">選擇你在泉水抽到的 3 個增幅裝置，立即依當前英雄與流派排出推薦順序</p>
+        </div>
+        <button id="closeCompareBtn" type="button" class="text-slate-400 hover:text-white text-lg px-2">✕</button>
+      </div>
+
+      <div class="p-4 overflow-y-auto space-y-4">
+        <!-- Tier Filter + Random Simulate -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 text-xs">
+            <span class="text-slate-400">篩選階級：</span>
+            <button data-cmptier="all" class="cmp-tier-btn px-2.5 py-1 rounded bg-slate-800 text-slate-200 font-semibold">全部</button>
+            <button data-cmptier="prismatic" class="cmp-tier-btn px-2.5 py-1 rounded bg-slate-800 text-purple-300 font-semibold">稜鏡</button>
+            <button data-cmptier="gold" class="cmp-tier-btn px-2.5 py-1 rounded bg-slate-800 text-amber-300 font-semibold">金級</button>
+            <button data-cmptier="silver" class="cmp-tier-btn px-2.5 py-1 rounded bg-slate-800 text-slate-300 font-semibold">銀級</button>
+          </div>
+          <button id="simRandom3Btn" type="button"
+            class="px-3 py-1 rounded-md text-xs font-bold bg-cyan-600/25 hover:bg-cyan-600/40 text-cyan-200 border border-cyan-500/40 transition">
+            🎲 隨機模擬三選一
+          </button>
+        </div>
+
+        <!-- 3 Pick Selectors -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div>
+            <label for="cmpSlot0" class="block text-[11px] font-bold text-slate-400 mb-1">選項 1</label>
+            <select id="cmpSlot0" class="cmp-select w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-slate-100 outline-none focus:border-purple-400"></select>
+          </div>
+          <div>
+            <label for="cmpSlot1" class="block text-[11px] font-bold text-slate-400 mb-1">選項 2</label>
+            <select id="cmpSlot1" class="cmp-select w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-slate-100 outline-none focus:border-purple-400"></select>
+          </div>
+          <div>
+            <label for="cmpSlot2" class="block text-[11px] font-bold text-slate-400 mb-1">選項 3</label>
+            <select id="cmpSlot2" class="cmp-select w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-slate-100 outline-none focus:border-purple-400"></select>
+          </div>
+        </div>
+
+        <!-- Ranked Results -->
+        <div id="cmpResults" class="space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let DATA = null;
+    let DD_VER = '';
+    const CHAMP_IMG = (id) => `https://ddragon.leagueoflegends.com/cdn/${DD_VER}/img/champion/${id}.png`;
+    const ITEM_IMG = (name) => {
+      const id = DATA.items[name];
+      return id ? `https://ddragon.leagueoflegends.com/cdn/${DD_VER}/img/item/${id}.png` : '';
+    };
+
+    let AUG_MAP = {};
+    let eventsBound = false;
+    const TIER_LABEL = { prismatic: '稜鏡', gold: '金級', silver: '銀級' };
+    const STORAGE_FAV = 'aram_mayhem_1624_favs';
+    const STORAGE_NOTES = 'aram_mayhem_1624_notes';
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+    function saveJSON(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    }
+
+    const state = {
+      query: '',
+      role: '全部',
+      tier: 'ALL',
+      deepOnly: false,
+      favOnly: false,
+      selectedId: 'Hwei',
+      buildIdx: 0,
+      favorites: new Set(loadJSON(STORAGE_FAV, ['Hwei', 'Teemo', 'Ahri', 'Malphite'])),
+      notes: loadJSON(STORAGE_NOTES, {}),
+      cmpTierFilter: 'prismatic',
+      cmpSlots: ['infernal_conduit', 'eureka', 'goliath'],
+    };
+
+    const el = (id) => document.getElementById(id);
+
+    function getFilteredChampions() {
+      const q = state.query.trim().toLowerCase();
+      return DATA.champions.filter(c => {
+        if (state.role !== '全部' && !c.roles.includes(state.role)) return false;
+        if (state.tier !== 'ALL' && c.tier !== state.tier) return false;
+        if (state.deepOnly && !c.isDeep) return false;
+        if (state.favOnly && !state.favorites.has(c.id)) return false;
+        if (!q) return true;
+        const hay = [c.nameZh, c.nameEn, c.id, c.titleZh, ...(c.aliases || [])].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+    }
+
+    function tierClass(t) {
+      if (t === 'S+') return 'tier-Splus';
+      if (t === 'S') return 'tier-S';
+      if (t === 'A') return 'tier-A';
+      if (t === 'B') return 'tier-B';
+      return 'tier-C';
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    function renderRoleButtons() {
+      document.querySelectorAll('.role-btn').forEach(btn => {
+        const active = btn.dataset.role === state.role;
+        btn.className = `role-btn px-2.5 py-1 rounded-md text-xs font-semibold transition whitespace-nowrap ${
+          active
+            ? 'bg-amber-500/25 text-amber-200 border border-amber-400/60'
+            : 'bg-slate-900 text-slate-400 border border-slate-800 hover:text-slate-200'
+        }`;
+      });
+      el('deepOnlyBtn').className = `px-2.5 py-1.5 rounded-md text-xs font-semibold border transition ${
+        state.deepOnly
+          ? 'bg-cyan-500/25 border-cyan-400 text-cyan-200'
+          : 'border-slate-700 bg-slate-900 text-slate-300 hover:border-cyan-400/60'
+      }`;
+      el('favOnlyBtn').className = `px-2.5 py-1.5 rounded-md text-xs font-semibold border transition ${
+        state.favOnly
+          ? 'bg-amber-500/25 border-amber-400 text-amber-200'
+          : 'border-slate-700 bg-slate-900 text-slate-300 hover:border-amber-400/60'
+      }`;
+      el('favCountBadge').textContent = state.favorites.size;
+    }
+
+    function renderRoster() {
+      const list = getFilteredChampions();
+      el('rosterCount').textContent = list.length;
+      const container = el('rosterList');
+
+      if (!list.length) {
+        container.innerHTML = `<div class="p-4 text-center text-xs text-slate-500">找不到符合條件的英雄，按 Esc 清除篩選</div>`;
+        return;
+      }
+
+      if (!list.some(c => c.id === state.selectedId)) {
+        state.selectedId = list[0].id;
+        state.buildIdx = 0;
+      }
+
+      container.innerHTML = list.map(c => {
+        const active = c.id === state.selectedId;
+        const isFav = state.favorites.has(c.id);
+        return `
+          <div data-cid="${c.id}" class="roster-item px-3 py-2 flex items-center gap-2.5 cursor-pointer hover:bg-slate-800/60 transition ${active ? 'champ-active' : ''}">
+            <img src="${CHAMP_IMG(c.id)}" alt="${escapeHtml(c.nameZh)}" loading="lazy"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+              class="w-9 h-9 rounded-lg object-cover border border-slate-700 shrink-0 bg-slate-900" />
+            <div style="display:none" class="w-9 h-9 rounded-lg bg-slate-800 border border-slate-700 shrink-0 items-center justify-center text-xs font-bold text-amber-300">${escapeHtml(c.nameZh.slice(0,2))}</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-bold text-slate-100 truncate">${escapeHtml(c.nameZh)}</span>
+                ${c.isDeep ? '<span class="text-[9px] px-1 py-0.2 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 shrink-0">深度</span>' : ''}
+              </div>
+              <div class="text-[10px] text-slate-400 truncate">#${c.rank} · ${escapeHtml(c.nameEn)}</div>
+            </div>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded shrink-0 ${tierClass(c.tier)}">${c.tier}</span>
+            <button type="button" data-fav="${c.id}" class="fav-inline text-sm leading-none px-0.5 ${isFav ? 'text-amber-400' : 'text-slate-600 hover:text-slate-300'}" title="收藏">${isFav ? '★' : '☆'}</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderItemChip(name, size = 'sm') {
+      const img = ITEM_IMG(name);
+      const dim = size === 'lg' ? 'w-10 h-10' : 'w-7 h-7';
+      return `
+        <div class="flex items-center gap-1.5 min-w-0">
+          ${img
+            ? `<img src="${img}" alt="${escapeHtml(name)}" class="${dim} rounded-md border border-slate-600/80 bg-slate-900 shrink-0" onerror="this.style.display='none'" />`
+            : `<div class="${dim} rounded-md bg-slate-800 border border-slate-700 shrink-0 flex items-center justify-center text-[10px] text-amber-300">${escapeHtml(name.slice(0,2))}</div>`
+          }
+          <span class="${size === 'lg' ? 'text-xs font-bold text-slate-100' : 'text-[11px] font-medium text-slate-200'} leading-tight">${escapeHtml(name)}</span>
+        </div>
+      `;
+    }
+
+    function showAugInspector(augId) {
+      const aug = AUG_MAP[augId];
+      if (!aug) return;
+      const tierColors = {
+        prismatic: 'bg-purple-500/20 text-purple-300 border border-purple-400/40',
+        gold: 'bg-amber-500/20 text-amber-300 border border-amber-400/40',
+        silver: 'bg-slate-600/30 text-slate-200 border border-slate-500/40',
+      };
+      el('inspTier').className = `text-[10px] font-bold px-1.5 py-0.5 rounded ${tierColors[aug.tier]}`;
+      el('inspTier').textContent = TIER_LABEL[aug.tier];
+      el('inspName').textContent = aug.name;
+      el('inspEn').textContent = aug.en;
+      el('inspDesc').textContent = aug.desc;
+    }
+
+    function renderAugGroup(containerId, augIds, tier) {
+      const cls = tier === 'prismatic' ? 'aug-prismatic' : tier === 'gold' ? 'aug-gold' : 'aug-silver';
+      el(containerId).innerHTML = augIds.map((id, idx) => {
+        const a = AUG_MAP[id];
+        if (!a) return '';
+        const isMust = idx === 0;
+        return `
+          <button type="button" data-aug="${a.id}" class="aug-card ${cls} rounded-lg px-2.5 py-2 text-left transition group">
+            <div class="flex items-center justify-between gap-1.5">
+              <span class="text-xs font-bold text-white truncate group-hover:text-amber-200">${escapeHtml(a.name)}</span>
+              ${isMust
+                ? '<span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-amber-400/25 text-amber-200 border border-amber-400/50 shrink-0">★ 必拿</span>'
+                : '<span class="text-[9px] font-semibold px-1.5 py-0.5 rounded bg-slate-900/60 text-slate-300 shrink-0">推薦</span>'
+              }
+            </div>
+            <div class="text-[10px] text-slate-300/90 mt-0.5 line-clamp-2 leading-snug">${escapeHtml(a.desc)}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderDetail() {
+      const champ = DATA.champions.find(c => c.id === state.selectedId) || DATA.champions[0];
+      if (!champ) return;
+      if (state.buildIdx >= champ.builds.length) state.buildIdx = 0;
+      const b = champ.builds[state.buildIdx];
+
+      // Header
+      const av = el('champAvatar');
+      const avFb = el('champAvatarFallback');
+      av.style.display = 'block';
+      avFb.style.display = 'none';
+      avFb.textContent = champ.nameZh.slice(0, 2);
+      av.src = CHAMP_IMG(champ.id);
+      av.alt = champ.nameZh;
+      el('champTierBadge').textContent = champ.tier;
+      el('champTierBadge').className = `absolute -bottom-1.5 -right-1.5 text-[10px] font-black px-1.5 py-0.5 rounded shadow ${tierClass(champ.tier)}`;
+      el('champNameZh').textContent = champ.nameZh;
+      el('champNameEn').textContent = champ.nameEn;
+      el('champRankBadge').textContent = `OP.GG #${champ.rank}`;
+
+      const depthEl = el('champDepthBadge');
+      if (champ.isDeep) {
+        depthEl.textContent = '深度攻略';
+        depthEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/40';
+      } else {
+        depthEl.textContent = '基礎推薦';
+        depthEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700';
+      }
+
+      const isFav = state.favorites.has(champ.id);
+      el('toggleFavChampBtn').textContent = isFav ? '★' : '☆';
+      el('toggleFavChampBtn').className = `text-lg leading-none transition hover:scale-110 ${isFav ? 'text-amber-400' : 'text-slate-500 hover:text-amber-300'}`;
+
+      el('champTitleZh').textContent = champ.titleZh;
+      el('champRoles').textContent = champ.roles.join('・');
+      el('opggLink').href = `https://op.gg/zh-tw/lol/modes/aram-mayhem/${champ.id.toLowerCase()}/build`;
+
+      // Build Tabs
+      el('buildTabs').innerHTML = champ.builds.map((item, idx) => {
+        const active = idx === state.buildIdx;
+        return `
+          <button type="button" data-bidx="${idx}"
+            class="build-tab px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${
+              active
+                ? 'bg-amber-500 text-slate-950 shadow'
+                : 'bg-slate-900 text-slate-300 border border-slate-700 hover:border-amber-400/60'
+            }">
+            <span>${escapeHtml(item.name)}</span>
+            <span class="text-[10px] px-1.5 py-0.2 rounded ${active ? 'bg-slate-950/20 text-slate-950' : 'bg-slate-800 text-slate-400'}">${escapeHtml(item.styleTag)}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Skills & Summoners
+      el('skillMaxText').textContent = b.skillMax;
+      el('skillLv3Text').textContent = b.skillLv3;
+      el('summonersText').textContent = b.summoners;
+
+      // Items
+      el('starterItems').innerHTML = b.starter.map(it => renderItemChip(it, 'sm')).join('');
+      el('bootsItem').innerHTML = renderItemChip(b.boots, 'sm');
+      el('coreItems').innerHTML = b.core.map((it, idx) => `
+        <div class="flex-1 min-w-0 flex items-center gap-1.5 bg-slate-950/70 rounded-lg p-1.5 border border-slate-800">
+          ${renderItemChip(it, 'lg')}
+        </div>
+        ${idx < b.core.length - 1 ? '<span class="text-amber-400 font-black text-xs shrink-0">→</span>' : ''}
+      `).join('');
+
+      el('situationalItems').innerHTML = b.situational.map(s => `
+        <div class="flex items-center justify-between gap-2 bg-slate-900/75 rounded-lg px-2 py-1.5 border border-slate-800">
+          ${renderItemChip(s.item, 'sm')}
+          <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-800 text-amber-200/90 shrink-0">${escapeHtml(s.when)}</span>
+        </div>
+      `).join('');
+
+      // Tips
+      el('tipsList').innerHTML = b.tips.map(t => `<li>${escapeHtml(t)}</li>`).join('');
+
+      // Personal Note
+      el('champNoteInput').value = state.notes[champ.id] || '';
+      el('noteSavedStatus').classList.add('opacity-0');
+
+      // Augments
+      renderAugGroup('augPrismatic', b.augments.prismatic, 'prismatic');
+      renderAugGroup('augGold', b.augments.gold, 'gold');
+      renderAugGroup('augSilver', b.augments.silver, 'silver');
+      showAugInspector(b.augments.prismatic[0]);
+    }
+
+    function toggleFavorite(cid) {
+      if (state.favorites.has(cid)) state.favorites.delete(cid);
+      else state.favorites.add(cid);
+      saveJSON(STORAGE_FAV, [...state.favorites]);
+      renderRoleButtons();
+      renderRoster();
+      renderDetail();
+    }
+
+    // --- 3-PICK COMPARATOR ---
+    function scoreAugmentForBuild(aug, build) {
+      const tierList = build.augments[aug.tier] || [];
+      const exactIdx = tierList.indexOf(aug.id);
+      let score = 40;
+      let reasons = [];
+
+      if (exactIdx === 0) {
+        score = 98;
+        reasons.push('此流派 T0 必拿神級核心');
+      } else if (exactIdx > 0) {
+        score = 90 - exactIdx * 3;
+        reasons.push('列於本流派核心推薦清單');
+      } else {
+        const overlap = aug.tags.filter(t => build.tags.includes(t));
+        score = 45 + overlap.length * 14;
+        if (overlap.length >= 2) reasons.push(`高度契合流派屬性（${overlap.length} 項協同）`);
+        else if (overlap.length === 1) reasons.push('部分契合當前流派，可作為過渡');
+        else reasons.push('與當前流派協同度低，建議優先考慮其他選項或重骰');
+      }
+
+      const tierBonus = aug.tier === 'prismatic' ? 4 : aug.tier === 'gold' ? 2 : 0;
+      return { score: Math.min(99, score + tierBonus), reason: reasons.join('；') };
+    }
+
+    function populateCompareSelects() {
+      const pool = state.cmpTierFilter === 'all'
+        ? DATA.augments
+        : DATA.augments.filter(a => a.tier === state.cmpTierFilter);
+
+      const optsHtml = pool.map(a =>
+        `<option value="${a.id}">[${TIER_LABEL[a.tier]}] ${escapeHtml(a.name)} (${escapeHtml(a.en)})</option>`
+      ).join('');
+
+      [0, 1, 2].forEach(i => {
+        const sel = el(`cmpSlot${i}`);
+        sel.innerHTML = optsHtml;
+        if (pool.some(a => a.id === state.cmpSlots[i])) {
+          sel.value = state.cmpSlots[i];
+        } else if (pool[i]) {
+          state.cmpSlots[i] = pool[i].id;
+          sel.value = pool[i].id;
+        }
+      });
+
+      document.querySelectorAll('.cmp-tier-btn').forEach(btn => {
+        const active = btn.dataset.cmptier === state.cmpTierFilter;
+        btn.className = `cmp-tier-btn px-2.5 py-1 rounded text-xs font-bold transition ${
+          active ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+        }`;
+      });
+      renderCompareResults();
+    }
+
+    function renderCompareResults() {
+      const champ = DATA.champions.find(c => c.id === state.selectedId) || DATA.champions[0];
+      const build = champ.builds[state.buildIdx] || champ.builds[0];
+      el('cmpChampTag').textContent = `${champ.nameZh}・${build.name}`;
+
+      const picked = state.cmpSlots.map(id => AUG_MAP[id]).filter(Boolean);
+      const ranked = picked.map(aug => ({
+        aug,
+        ...scoreAugmentForBuild(aug, build)
+      })).sort((a, b) => b.score - a.score);
+
+      const badges = [
+        { text: '#1 最推薦秒鎖', cls: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/50' },
+        { text: '#2 穩健次選', cls: 'bg-amber-500/20 text-amber-300 border-amber-400/50' },
+        { text: '#3 建議重骰', cls: 'bg-rose-500/20 text-rose-300 border-rose-400/40' },
+      ];
+
+      el('cmpResults').innerHTML = ranked.map((r, idx) => {
+        const b = badges[idx] || badges[2];
+        return `
+          <div class="rounded-xl p-3 bg-slate-900/90 border ${idx === 0 ? 'border-emerald-500/50' : 'border-slate-800'}">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-[11px] font-black px-2 py-0.5 rounded border ${b.cls}">${b.text}</span>
+                <strong class="text-sm text-white truncate">${escapeHtml(r.aug.name)}</strong>
+                <span class="text-xs text-slate-400 hidden sm:inline">${escapeHtml(r.aug.en)}</span>
+              </div>
+              <span class="text-xs font-black text-amber-300 shrink-0">適配度 ${r.score}</span>
+            </div>
+            <p class="text-xs text-slate-300 mt-1.5">${escapeHtml(r.aug.desc)}</p>
+            <div class="text-[11px] text-cyan-300/90 mt-1">判斷依據：${escapeHtml(r.reason)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openCompareModal() {
+      const modal = el('compareModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      populateCompareSelects();
+    }
+    function closeCompareModal() {
+      const modal = el('compareModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // --- EVENT WIRING ---
+    function bindEvents() {
+      el('searchInput').addEventListener('input', (e) => {
+        state.query = e.target.value;
+        el('clearSearchBtn').classList.toggle('hidden', !state.query);
+        renderRoster();
+        renderDetail();
+      });
+
+      el('clearSearchBtn').addEventListener('click', () => {
+        state.query = '';
+        el('searchInput').value = '';
+        el('clearSearchBtn').classList.add('hidden');
+        renderRoster();
+        renderDetail();
+        el('searchInput').focus();
+      });
+
+      el('roleFilters').addEventListener('click', (e) => {
+        const btn = e.target.closest('.role-btn');
+        if (!btn) return;
+        state.role = btn.dataset.role;
+        renderRoleButtons();
+        renderRoster();
+        renderDetail();
+      });
+
+      el('tierSelect').addEventListener('change', (e) => {
+        state.tier = e.target.value;
+        renderRoster();
+        renderDetail();
+      });
+
+      el('deepOnlyBtn').addEventListener('click', () => {
+        state.deepOnly = !state.deepOnly;
+        renderRoleButtons();
+        renderRoster();
+        renderDetail();
+      });
+
+      el('favOnlyBtn').addEventListener('click', () => {
+        state.favOnly = !state.favOnly;
+        renderRoleButtons();
+        renderRoster();
+        renderDetail();
+      });
+
+      el('rosterList').addEventListener('click', (e) => {
+        const favBtn = e.target.closest('.fav-inline');
+        if (favBtn) {
+          e.stopPropagation();
+          toggleFavorite(favBtn.dataset.fav);
+          return;
+        }
+        const item = e.target.closest('.roster-item');
+        if (!item) return;
+        state.selectedId = item.dataset.cid;
+        state.buildIdx = 0;
+        renderRoster();
+        renderDetail();
+      });
+
+      el('toggleFavChampBtn').addEventListener('click', () => toggleFavorite(state.selectedId));
+
+      el('buildTabs').addEventListener('click', (e) => {
+        const tab = e.target.closest('.build-tab');
+        if (!tab) return;
+        state.buildIdx = Number(tab.dataset.bidx);
+        renderDetail();
+      });
+
+      ['augPrismatic', 'augGold', 'augSilver'].forEach(gid => {
+        el(gid).addEventListener('click', (e) => {
+          const card = e.target.closest('.aug-card');
+          if (card) showAugInspector(card.dataset.aug);
+        });
+      });
+
+      let noteTimer = null;
+      el('champNoteInput').addEventListener('input', (e) => {
+        state.notes[state.selectedId] = e.target.value;
+        saveJSON(STORAGE_NOTES, state.notes);
+        const st = el('noteSavedStatus');
+        st.classList.remove('opacity-0');
+        clearTimeout(noteTimer);
+        noteTimer = setTimeout(() => st.classList.add('opacity-0'), 1400);
+      });
+
+      // Compare Modal events
+      el('openCompareBtn').addEventListener('click', openCompareModal);
+      el('inlineCompareBtn').addEventListener('click', openCompareModal);
+      el('closeCompareBtn').addEventListener('click', closeCompareModal);
+      el('compareModal').addEventListener('click', (e) => {
+        if (e.target === el('compareModal')) closeCompareModal();
+      });
+
+      document.querySelectorAll('.cmp-tier-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.cmpTierFilter = btn.dataset.cmptier;
+          populateCompareSelects();
+        });
+      });
+
+      [0, 1, 2].forEach(i => {
+        el(`cmpSlot${i}`).addEventListener('change', (e) => {
+          state.cmpSlots[i] = e.target.value;
+          renderCompareResults();
+        });
+      });
+
+      el('simRandom3Btn').addEventListener('click', () => {
+        const pool = state.cmpTierFilter === 'all'
+          ? DATA.augments
+          : DATA.augments.filter(a => a.tier === state.cmpTierFilter);
+        const copy = [...pool].sort(() => Math.random() - 0.5).slice(0, 3);
+        state.cmpSlots = copy.map(a => a.id);
+        populateCompareSelects();
+      });
+
+      // Keyboard shortcuts: / to search, ArrowUp/Down to switch champ, Esc to clear/close
+      document.addEventListener('keydown', (e) => {
+        const modalOpen = !el('compareModal').classList.contains('hidden');
+        if (e.key === 'Escape') {
+          if (modalOpen) {
+            closeCompareModal();
+          } else if (state.query) {
+            state.query = '';
+            el('searchInput').value = '';
+            el('clearSearchBtn').classList.add('hidden');
+            renderRoster();
+            renderDetail();
+          }
+          return;
+        }
+        if (modalOpen) return;
+        const inNote = document.activeElement === el('champNoteInput');
+        if (e.key === '/' && !inNote && document.activeElement !== el('searchInput')) {
+          e.preventDefault();
+          el('searchInput').focus();
+          el('searchInput').select();
+        } else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !inNote) {
+          const list = getFilteredChampions();
+          if (!list.length) return;
+          e.preventDefault();
+          const cur = list.findIndex(c => c.id === state.selectedId);
+          const next = e.key === 'ArrowDown'
+            ? (cur + 1) % list.length
+            : (cur - 1 + list.length) % list.length;
+          state.selectedId = list[next].id;
+          state.buildIdx = 0;
+          renderRoster();
+          renderDetail();
+          const activeEl = el('rosterList').querySelector('.champ-active');
+          if (activeEl) activeEl.scrollIntoView({ block: 'nearest' });
+        }
+      });
+    }
+
+    function applyVersionMeta() {
+      if (DATA.patch) {
+        document.title = `隨機單中：大混戰 (ARAM: Mayhem) ${DATA.patch} 極速查表`;
+        el('patchBadge').textContent = `Patch ${DATA.patch}`;
+        el('opggLink').textContent = `OP.GG ${DATA.patch} 頁面 ↗`;
+      }
+      if (DATA.version) {
+        el('itemVerBadge').textContent = `台服 ${DATA.version} 官方裝備`;
+      }
+      el('headerSubtitle').textContent = `${DATA.champions.length} 英雄極速查表・無符文／必帶閃現`;
+    }
+
+    async function loadData() {
+      const errBanner = el('loadErrorBanner');
+      errBanner.classList.add('hidden');
+      errBanner.classList.remove('flex');
+      el('rosterList').innerHTML = `<div class="p-4 text-center text-xs text-slate-400">正在載入版本資料…</div>`;
+
+      try {
+        const res = await fetch('./data.json');
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status} ${res.statusText}`);
+        }
+        DATA = await res.json();
+        DD_VER = DATA.version;
+        AUG_MAP = Object.fromEntries(DATA.augments.map(a => [a.id, a]));
+
+        applyVersionMeta();
+        if (!eventsBound) {
+          bindEvents();
+          eventsBound = true;
+        }
+        renderRoleButtons();
+        renderRoster();
+        renderDetail();
+      } catch (err) {
+        console.error('Failed to load data.json:', err);
+        const isFileProto = location.protocol === 'file:';
+        el('loadErrorMsg').textContent = isFileProto
+          ? '目前透過本機檔案 (file://) 直接開啟網頁，瀏覽器安全限制會阻擋 fetch(\'./data.json\')。請改用本機伺服器（例如 python3 -m http.server）開啟。'
+          : `無法讀取 ./data.json（${err.message || '網路或格式錯誤'}），請確認檔案存在且 JSON 格式正確。`;
+        el('rosterList').innerHTML = `<div class="p-4 text-center text-xs text-rose-400">資料載入失敗</div>`;
+        errBanner.classList.remove('hidden');
+        errBanner.classList.add('flex');
+      }
+    }
+
+    el('retryLoadBtn').addEventListener('click', loadData);
+    loadData();
+  </script>
+</body>
+</html>
